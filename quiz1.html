@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade 10 English Quiz - Live Scoring</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --accent: #3498db;
+            --correct: #27ae60;
+            --wrong: #e74c3c;
+            --skip: #95a5a6;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #f0f3f4;
+            margin: 0;
+            padding-bottom: 100px; /* space for sticky score bar */
+        }
+
+        .header {
+            background-color: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+
+        .quiz-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .question-text {
+            font-size: 1.1em;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .options-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .option-item {
+            margin-bottom: 10px;
+        }
+
+        label {
+            display: block;
+            padding: 12px 15px;
+            background: #f8f9f9;
+            border: 2px solid #edeff0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        label:hover {
+            background: #ebf5fb;
+            border-color: var(--accent);
+        }
+
+        input[type="radio"]:checked + label {
+            background: #d6eaf8;
+            border-color: var(--accent);
+            font-weight: bold;
+        }
+
+        input[type="radio"] {
+            display: none;
+        }
+
+        .skip-label {
+            color: #7f8c8d;
+            border-style: dashed;
+        }
+
+        /* របារពិន្ទុនៅខាងក្រោម */
+        .score-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--primary);
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            box-shadow: 0 -3px 15px rgba(0,0,0,0.3);
+            z-index: 1000;
+        }
+
+        .score-box {
+            text-align: center;
+        }
+
+        .score-number {
+            font-size: 1.8em;
+            font-weight: bold;
+            display: block;
+            color: #f1c40f;
+        }
+
+        .rules {
+            font-size: 0.8em;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 600px) {
+            .score-bar { flex-direction: column; gap: 10px; }
+            .score-number { font-size: 1.4em; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>Grade 10 English Test</h1>
+    <div class="rules">Correct: +2 | Wrong: -1 | Skip: 0</div>
+</div>
+
+<div class="container" id="quiz-content">
+    <form id="quizForm">
+        <!-- Question 1 -->
+        <div class="quiz-card">
+            <div class="question-text">1. My brother _______ Khmer history every evening.</div>
+            <div class="options-list">
+                <div class="option-item">
+                    <input type="radio" name="q1" id="q1a" value="correct" onchange="calculateScore()">
+                    <label for="q1a">studies</label>
+                </div>
+                <div class="option-item">
+                    <input type="radio" name="q1" id="q1b" value="wrong" onchange="calculateScore()">
+                    <label for="q1b">study</label>
+                </div>
+                <div class="option-item">
+                    <input type="radio" name="q1" id="q1c" value="wrong" onchange="calculateScore()">
+                    <label for="q1c">studying</label>
+                </div>
+                <div class="option-item">
+                    <input type="radio" name="q1" id="q1s" value="skip" onchange="calculateScore()">
+                    <label for="q1s" class="skip-label"> ರ Skip Question (0 pts)</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 2 -->
+        <div class="quiz-card">
+            <div class="question-text">2. We _______ Angkor Wat many times since we were young.</div>
+            <div class="options-list">
+                <div class="option-item">
+                    <input type="radio" name="q2" id="q2a" value="wrong" onchange="calculateScore()">
+                    <label for="q2a">visit</label>
+                </div>
+                <div class="option-item">
+                    <input type="radio" name="q2" id="q2b" value="correct" onchange="calculateScore()">
+                    <label for="q2b">have visited</label>
+                </div>
+                <div class="option-item">
+                    <input type="radio" name="q2" id="q2c" value="wrong" onchange="calculateScore()">
+                    <label for="q2c">visited</label>
+                </div>
+                <div class="option-item">
+                    <input type="radio" name="q2" id="q2s" value="skip" onchange="calculateScore()">
+                    <label for="q2s" class="skip-label"> ರ Skip Question (0 pts)</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 3 -->
+        <div class="quiz-card">
+            <div class="question-text">3. If you study hard, you _______ the exam easily.</div>
+            <div class="options-list">
+                <div class="option-item">
+                    <input type="radio" name="q3" id="q3a" value="correct" onchange="calculateScore()">
+                    <label for="q3a">will pass</label>
+                </div>
+                <div class="option-item">
+                    <input type="radio" name="q3" id="q3b" value="wrong" onchange="calculateScore()">
+                    <label for="q3b">passed</label>
+                </div>
+                <div class="option-item">
+                    <input type="radio" name="q3" id="q3c" value="wrong" onchange="calculateScore()">
+                    <label for="q3c">pass</label>
+                </div>
+                <div class="option-item">
+                    <input type="radio" name="q3" id="q3s" value="skip" onchange="calculateScore()">
+                    <label for="q3s" class="skip-label"> ರ Skip Question (0 pts)</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 4 -->
+        <div class="quiz-card">
+            <div class="question-text">4. Water _______ at 100 degrees Celsius.</div>
+            <div class="options-list">
+                <div class="option-item">
+                    <input type="radio" name="q4" id="q4a" value="wrong" onchange="calculateScore()">
+                    <label for="q4a">boil</label>
+                </div>
+                <div class="option-item">
+                    <input type="radio" name="q4" id="q4b" value="wrong" onchange="calculateScore()">
+                    <label for="q4b">boiling</label>
+                </div>
+                <div class="option-item">
+                    <input type="radio" name="q4" id="q4c" value="correct" onchange="calculateScore()">
+                    <label for="q4c">boils</label>
+                </div>
+                <div class="option-item">
+                    <input type="radio" name="q4" id="q4s" value="skip" onchange="calculateScore()">
+                    <label for="q4s" class="skip-label"> ರ Skip Question (0 pts)</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 5 -->
+        <div class="quiz-card">
+            <div class="question-text">5. I am interested _______ taking part in the competition.</div>
+            <div class="options-list">
+                <div class="option-item">
+                    <input type="radio" name="q5" id="q5a" value="wrong" onchange="calculateScore()">
+                    <label for="q5a">on</label>
+                </div>
+                <div class="option-item">
+                    <input type="radio" name="q5" id="q5b" value="correct" onchange="calculateScore()">
+                    <label for="q5b">in</label>
+                </div>
+                <div class="option-item">
+                    <input type="radio" name="q5" id="q5c" value="wrong" onchange="calculateScore()">
+                    <label for="q5c">at</label>
+                </div>
+                <div class="option-item">
+                    <input type="radio" name="q5" id="q5s" value="skip" onchange="calculateScore()">
+                    <label for="q5s" class="skip-label"> ರ Skip Question (0 pts)</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 6 -->
+        <div class="quiz-card">
+            <div class="question-text">6. Who was that woman _______ you were talking to?</div>
+            <div class="options-list">
+                <div class="option-item">
+                    <input type="radio" name="q6" id="q6a" value="correct" onchange="calculateScore()">
+                    <label for="q6a">who</label>
+                </div>
+                <div class="option-item">
+                    <input type="radio" name="q6" id="q6b" value="wrong" onchange="calculateScore()">
+                    <label for="q6b">which</label>
+                </div>
+                <div class="option-item">
+                    <input type="radio" name="q6" id="q6c" value="wrong" onchange="calculateScore()">
+                    <label for="q6c">whose</label>
+                </div>
+                <div class="option-item">
+                    <input type="radio" name="q6" id="q6s" value="skip" onchange="calculateScore()">
+                    <label for="q6s" class="skip-label"> ರ Skip Question (0 pts)</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 7 -->
+        <div class="quiz-card">
+            <div class="question-text">7. She doesn't like _______ in her free time.</div>
+            <div class="options-list">
+                <div class="option-item">
+                    <input type="radio" name="q7" id="q7a" value="wrong" onchange="calculateScore()">
+                    <label for="q7a">cook</label>
+                </div>
+                <div class="option-item">
+                    <input type="radio" name="q7" id="q7b" value="correct" onchange="calculateScore()">
+                    <label for="q7b">cooking</label>
+                </div>
+                <div class="option-item">
+                    <input type="radio" name="q7" id="q7c" value="wrong" onchange="calculateScore()">
+                    <label for="q7c">to cooking</label>
+                </div>
+                <div class="option-item">
+                    <input type="radio" name="q7" id="q7s" value="skip" onchange="calculateScore()">
+                    <label for="q7s" class="skip-label"> ರ Skip Question (0 pts)</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 8 -->
+        <div class="quiz-card">
+            <div class="question-text">8. That is the laptop _______ I bought yesterday.</div>
+            <div class="options-list">
+                <div class="option-item">
+                    <input type="radio" name="q8" id="q8a" value="wrong" onchange="calculateScore()">
+                    <label for="q8a">who</label>
+                </div>
+                <div class="option-item">
+                    <input type="radio" name="q8" id="q8b" value="wrong" onchange="calculateScore()">
+                    <label for="q8b">whom</label>
+                </div>
+                <div class="option-item">
+                    <input type="radio" name="q8" id="q8c" value="correct" onchange="calculateScore()">
+                    <label for="q8c">which</label>
+                </div>
+                <div class="option-item">
+                    <input type="radio" name="q8" id="q8s" value="skip" onchange="calculateScore()">
+                    <label for="q8s" class="skip-label"> ರ Skip Question (0 pts)</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 9 -->
+        <div class="quiz-card">
+            <div class="question-text">9. You _______ go to bed early to stay healthy.</div>
+            <div class="options-list">
+                <div class="option-item">
+                    <input type="radio" name="q9" id="q9a" value="correct" onchange="calculateScore()">
+                    <label for="q9a">should</label>
+                </div>
+                <div class="option-item">
+                    <input type="radio" name="q9" id="q9b" value="wrong" onchange="calculateScore()">
+                    <label for="q9b">would</label>
+                </div>
+                <div class="option-item">
+                    <input type="radio" name="q9" id="q9c" value="wrong" onchange="calculateScore()">
+                    <label for="q9c">can</label>
+                </div>
+                <div class="option-item">
+                    <input type="radio" name="q9" id="q9s" value="skip" onchange="calculateScore()">
+                    <label for="q9s" class="skip-label"> ರ Skip Question (0 pts)</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 10 -->
+        <div class="quiz-card">
+            <div class="question-text">10. _______ he is tired, he still continues to work.</div>
+            <div class="options-list">
+                <div class="option-item">
+                    <input type="radio" name="q10" id="q10a" value="correct" onchange="calculateScore()">
+                    <label for="q10a">Although</label>
+                </div>
+                <div class="option-item">
+                    <input type="radio" name="q10" id="q10b" value="wrong" onchange="calculateScore()">
+                    <label for="q10b">Because</label>
+                </div>
+                <div class="option-item">
+                    <input type="radio" name="q10" id="q10c" value="wrong" onchange="calculateScore()">
+                    <label for="q10c">So</label>
+                </div>
+                <div class="option-item">
+                    <input type="radio" name="q10" id="q10s" value="skip" onchange="calculateScore()">
+                    <label for="q10s" class="skip-label"> ರ Skip Question (0 pts)</label>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+<!-- Sticky Score Bar -->
+<div class="score-bar">
+    <div class="score-box">
+        <span>Correct Answers</span>
+        <span class="score-number" id="correctCount">0</span>
+    </div>
+    <div class="score-box">
+        <span>Wrong Answers</span>
+        <span class="score-number" id="wrongCount" style="color: #e74c3c;">0</span>
+    </div>
+    <div class="score-box">
+        <span>Total Points</span>
+        <span class="score-number" id="totalScore">0 / 20</span>
+    </div>
+</div>
+
+<script>
+    function calculateScore() {
+        const totalQs = 10;
+        let score = 0;
+        let correct = 0;
+        let incorrect = 0;
+
+        for (let i = 1; i <= totalQs; i++) {
+            const answer = document.querySelector(`input[name="q${i}"]:checked`);
+            
+            if (answer) {
+                if (answer.value === "correct") {
+                    score += 2;
+                    correct++;
+                } else if (answer.value === "wrong") {
+                    score -= 1;
+                    incorrect++;
+                }
+                // 'skip' values add 0 points, so no need for 'else if' logic here
+            }
+        }
+
+        // បច្ចុប្បន្នភាពការបង្ហាញពិន្ទុភ្លាមៗ
+        document.getElementById('totalScore').innerText = `${score} / 20`;
+        document.getElementById('correctCount').innerText = correct;
+        document.getElementById('wrongCount').innerText = incorrect;
+
+        // ប្តូរពណ៌ពិន្ទុអាស្រ័យលើលទ្ធផល
+        const totalDisplay = document.getElementById('totalScore');
+        if (score > 10) {
+            totalDisplay.style.color = '#2ecc71';
+        } else if (score >= 0) {
+            totalDisplay.style.color = '#f1c40f';
+        } else {
+            totalDisplay.style.color = '#e74c3c';
+        }
+    }
+</script>
+
+</body>
+</html>
